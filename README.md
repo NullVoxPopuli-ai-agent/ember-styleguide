@@ -10,7 +10,7 @@ This addon is intended to provide basic components for easier style coordination
 ## Compatibility
 
 * Ember.js v4.12 or above
-* Node.js v20 or above
+* Node.js v24 or above
 
 <details>
 <summary>Ember.js 3.28 to 4.11</summary>
@@ -44,6 +44,17 @@ Import the addon's styles in your app's CSS (e.g., `app/styles/app.css`):
 ### Components
 
 The addon provides components like `<EsHeader>`, `<EsFooter>`, `<EsCard>`, `<EsNote>`, etc. See the demo app for usage examples.
+
+## Upgrading from ember-styleguide 11
+
+Version 12 is a v2 addon.
+
+The addon still serves its files at the version 11 URLs: `/fonts/*`, `/images/*`, `/ember-logo.png`, and `/emberconf.jpg`. Apps on `@embroider/vite` get these URLs only if `vite.config.mjs` uses the `assets()` plugin from `@embroider/vite`. The styles and components do not need these URLs. In new code, import the file from `ember-styleguide/assets/*`, for example `ember-styleguide/assets/ember-logo.png`.
+
+These features of version 11 are gone:
+
+* The PostCSS setup. The addon no longer sets `postcssOptions` for your app. If your own CSS uses `postcss-import` or `postcss-preset-env` (for example, for nesting), add them to your app's PostCSS config.
+* The font preload. The addon no longer adds a `<link rel="preload">` for `Inter-roman.var.woff2` to `index.html`. To keep the preload, add the link to your app. The font is at `ember-styleguide/assets/fonts/Inter-roman.var.woff2`.
 
 ## Contributing
 
