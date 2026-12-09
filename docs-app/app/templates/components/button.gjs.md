@@ -19,7 +19,7 @@ import EsButton from 'ember-styleguide/components/es-button';
 
 <template>
   <EsButton>
-    click me <span>&#x1f439;</span>
+    click me <span>🐹</span>
   </EsButton>
 </template>
 ```
@@ -82,7 +82,7 @@ import EsButton from 'ember-styleguide/components/es-button';
 
 <template>
   <EsButton aria-label="Hamster Secrets" title="Hamster Secrets">
-    &#x1f439;
+    🐹
   </EsButton>
 </template>
 ```
